@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Default Fit — Task Board</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Default Fit</h1>
+            <span class="subtitle">Task Board</span>
+        </div>
+        <div class="header-right">
+            <button id="addTaskBtn" class="btn btn-primary">+ Add Task</button>
+            <button id="filterBtn" class="btn btn-ghost">Filter</button>
+        </div>
+    </header>
+
+    <div class="board" id="board">
+        <!-- Columns injected by JS -->
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="taskModal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Task</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskName">Task</label>
+                    <input type="text" id="taskName" required placeholder="What needs doing?">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskOwner">Owner</label>
+                        <select id="taskOwner">
+                            <option value="Occi">Occi</option>
+                            <option value="Brian">Brian</option>
+                            <option value="Brian + Occi">Brian + Occi</option>
+                            <option value="Web Dev">Web Dev</option>
+                            <option value="Brian/Dev">Brian/Dev</option>
+                            <option value="Occi/Dev">Occi/Dev</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="urgent">🔴 Urgent</option>
+                            <option value="high">🟡 High</option>
+                            <option value="medium">🟠 Medium</option>
+                            <option value="low">🟢 Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDue">Due</label>
+                        <input type="date" id="taskDue">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskStatus">Status</label>
+                        <select id="taskStatus">
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="blocked">Blocked</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskNotes">Notes</label>
+                    <textarea id="taskNotes" rows="3" placeholder="Context, links, details..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="deleteTaskBtn" class="btn btn-danger" style="display:none">Delete</button>
+                    <div class="form-actions-right">
+                        <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Filter Panel -->
+    <div class="modal-overlay" id="filterOverlay">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>Filter Tasks</h2>
+                <button class="modal-close" id="filterClose">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Owner</label>
+                <select id="filterOwner">
+                    <option value="">All</option>
+                    <option value="Occi">Occi</option>
+                    <option value="Brian">Brian</option>
+                    <option value="Brian + Occi">Brian + Occi</option>
+                    <option value="Web Dev">Web Dev</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Priority</label>
+                <select id="filterPriority">
+                    <option value="">All</option>
+                    <option value="urgent">🔴 Urgent</option>
+                    <option value="high">🟡 High</option>
+                    <option value="medium">🟠 Medium</option>
+                    <option value="low">🟢 Low</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-ghost" id="clearFilters">Clear</button>
+                <button class="btn btn-primary" id="applyFilters">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
